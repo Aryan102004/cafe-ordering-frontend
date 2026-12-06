@@ -1,0 +1,48 @@
+<svg width="260" height="80" viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .steam {
+      animation: steam 2.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .ice {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes steam {
+      0% { opacity: 0; transform: translateY(6px); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-6px); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+  </style>
+
+  <rect rx="14" width="260" height="80" fill="#fff3e6"></rect>
+
+  <!-- Icon -->
+  <g transform="translate(15,15)">
+    <!-- Steam -->
+    <path class="steam" d="M22 6 q-4 -6 0 -10" stroke="#6f4e37" stroke-width="2" fill="none"></path>
+    <path class="steam" d="M30 6 q-4 -6 0 -10" stroke="#6f4e37" stroke-width="2" fill="none"></path>
+
+    <!-- Cup -->
+    <rect x="10" y="20" width="28" height="20" rx="4" fill="#6f4e37"></rect>
+    <rect x="14" y="40" width="20" height="6" rx="3" fill="#6f4e37"></rect>
+    <path d="M38 24 q10 4 0 12" stroke="#6f4e37" stroke-width="3" fill="none"></path>
+
+    <!-- Ice cream -->
+    <circle class="ice" cx="24" cy="14" r="8" fill="#ff8c42"></circle>
+    <path d="M24 22 L20 34 L28 34 Z" fill="#d2691e"></path>
+  </g>
+
+  <!-- Text -->
+  <text x="75" y="38" font-size="20" font-weight="700" fill="#6f4e37">
+    Malti Cafe
+  </text>
+  <text x="75" y="60" font-size="14" fill="#ff8c42">
+    &amp; Icecreams
+  </text>
+</svg>
