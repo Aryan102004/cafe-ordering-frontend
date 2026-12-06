@@ -1,5 +1,12 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 
 import Start from "./pages/Start";
@@ -9,18 +16,45 @@ import FoodList from "./pages/Foodlist";
 import AdminPanel from "./pages/AdminPanel";
 import AdminRoute from "./components/AdminRoute";
 import OrderSuccess from "./pages/OrderSuccess";
-import Header from "./components/Header"; // 🔥 NEW HERO HEADER
+import Header from "./components/Header";
 
-function App() {
-  const role = localStorage.getItem("role");
-  const userName = localStorage.getItem("userName");
+function AppContent() {
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  // 🌙 Load saved theme
+  const [auth, setAuth] = useState(() => ({
+    token: localStorage.getItem("token"),
+    role: localStorage.getItem("role"),
+    userName: localStorage.getItem("userName"),
+  }));
+
+  const { token, role, userName } = auth;
+
+  // Update the displayed account when login/logout changes browser storage.
   useEffect(() => {
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark") {
-      document.body.classList.add("dark");
-    }
+    const updateAuth = () => {
+      setAuth({
+        token: localStorage.getItem("token"),
+        role: localStorage.getItem("role"),
+        userName: localStorage.getItem("userName"),
+      });
+    };
+
+    window.addEventListener("cafe-auth-change", updateAuth);
+    window.addEventListener("storage", updateAuth);
+
+    return () => {
+      window.removeEventListener("cafe-auth-change", updateAuth);
+      window.removeEventListener("storage", updateAuth);
+    };
+  }, []);
+
+  // Load the saved theme.
+  useEffect(() => {
+    document.body.classList.toggle(
+      "dark",
+      localStorage.getItem("theme") === "dark"
+    );
   }, []);
 
   const toggleDarkMode = () => {
@@ -32,21 +66,27 @@ function App() {
   };
 
   const logout = () => {
-    localStorage.clear();
-    window.location.href = "/";
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    localStorage.removeItem("userName");
+    setAuth({ token: null, role: null, userName: null });
+    window.dispatchEvent(new Event("cafe-auth-change"));
+    navigate("/", { replace: true });
   };
 
+  const authenticated = Boolean(token && role);
+  const showNavbar =
+    authenticated &&
+    ["/menu", "/admin", "/success"].includes(location.pathname);
+
   return (
-    <BrowserRouter>
-      {/* 🔔 Toasts */}
+    <>
       <Toaster position="top-right" />
 
-      {/* 🧭 NAVBAR */}
-      {role && (
+      {showNavbar && (
         <nav className="navbar">
           <div className="nav-left">
             <div className="brand-wrapper">
-              {/* ☕ Steam Animation */}
               <div className="steam">
                 <span></span>
                 <span></span>
@@ -63,7 +103,13 @@ function App() {
           </div>
 
           <div className="nav-right">
-            <span className="username">{userName}</span>
+            {role === "admin" && (
+              <Link to="/admin" className="admin-btn">
+                Admin Panel
+              </Link>
+            )}
+
+            <span className="username">{userName || "Customer"}</span>
 
             <button className="theme-btn" onClick={toggleDarkMode}>
               🌙
@@ -76,19 +122,14 @@ function App() {
         </nav>
       )}
 
-      {/* 🌟 HERO / HEAD SECTION */}
-      {role && window.location.pathname === "/menu" && <Header />}
+      {authenticated && location.pathname === "/menu" && <Header />}
 
-
-      {/* 🚦 ROUTES */}
       <Routes>
         <Route path="/" element={<Start />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/menu" element={<FoodList />} />
         <Route path="/success" element={<OrderSuccess />} />
-
-        {/* 🔐 ADMIN ONLY */}
         <Route
           path="/admin"
           element={
@@ -98,6 +139,14 @@ function App() {
           }
         />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

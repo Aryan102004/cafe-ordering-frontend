@@ -1955,3 +1955,364 @@ body.dark .hero {
     line-height: 1.5;
   }
 }
+
+/* =========================================================
+   MALTI CAFE — RESPONSIVE FITTING ONLY
+   Preserves the existing visual design. These overrides
+   improve sizing, wrapping and layout across screen sizes.
+========================================================= */
+
+/* Consistent sizing and protection against narrow-screen overflow */
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+.start-container {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+.start-card,
+.auth-glass,
+.auth-brand-card,
+.auth-form-card,
+.auth-register-card {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Navbar: allow controls and brand to fit smaller screens */
+.navbar {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+}
+
+.brand-wrapper {
+  min-width: 0;
+}
+
+.brand-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand-name {
+    font-size: clamp(19px, 3vw, 26px);
+  }
+
+  .username {
+    margin-right: 4px;
+  }
+
+  .menu-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px 18px;
+  }
+}
+
+/* Medium screens: prevent fixed-width panels and cards from squeezing */
+@media (min-width: 541px) and (max-width: 850px) {
+  .menu-page.menu-redesign {
+    padding: 26px 22px 42px;
+  }
+
+  .menu-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .cart-panel.cart-panel-redesign {
+    position: static;
+    max-height: none;
+    width: 100%;
+  }
+
+  .menu-grid.menu-grid-redesign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets and large phones */
+@media (max-width: 768px) {
+  .start-container {
+    padding: 22px;
+  }
+
+  .start-card {
+    width: min(100%, 460px);
+    padding: 34px 28px;
+  }
+
+  .auth-scene,
+  .auth-bg {
+    padding: 24px 18px;
+    background-attachment: scroll;
+  }
+
+  .auth-brand-card,
+  .auth-form-card,
+  .auth-register-card,
+  .auth-glass {
+    width: min(100%, 470px);
+  }
+
+  .hero {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .menu-heading {
+    flex-wrap: wrap;
+  }
+
+  .menu-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-search {
+    min-width: 0;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 540px) {
+  .navbar {
+    justify-content: center;
+    gap: 9px 12px;
+    padding: 12px 13px;
+  }
+
+  .brand-wrapper {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .brand-name {
+    font-size: 21px;
+    text-align: center;
+  }
+
+  .username {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+
+  .theme-btn,
+  .logout-btn {
+    margin-left: 0;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .start-container {
+    padding: 16px;
+  }
+
+  .start-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 30px 20px;
+  }
+
+  .start-title {
+    font-size: clamp(26px, 8vw, 34px);
+    overflow-wrap: anywhere;
+  }
+
+  .typing {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .auth-scene,
+  .auth-bg {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 18px 13px;
+  }
+
+  .auth-brand-card,
+  .auth-form-card,
+  .auth-register-card,
+  .auth-glass {
+    width: 100%;
+    max-width: 470px;
+    padding: 24px 19px;
+  }
+
+  .auth-form-heading h1 {
+    font-size: clamp(22px, 6vw, 27px);
+  }
+
+  .hero {
+    min-height: 118px;
+    padding: 21px 17px;
+  }
+
+  .hero-title {
+    max-width: 90%;
+    font-size: clamp(24px, 7vw, 34px);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-subtitle {
+    max-width: 90%;
+  }
+
+  .menu-heading {
+    gap: 12px;
+  }
+
+  .menu-heading > * {
+    min-width: 0;
+  }
+
+  .menu-count {
+    flex: 0 0 auto;
+  }
+
+  .menu-results {
+    white-space: normal;
+  }
+
+  .menu-categories {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  .menu-section-heading {
+    align-items: flex-start;
+  }
+
+  .menu-section-title-wrap {
+    min-width: 0;
+  }
+
+  .menu-section-heading h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .menu-view-category {
+    flex: 0 0 auto;
+  }
+
+  .cart-item.cart-item-redesign {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .cart-item-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cart-item-end {
+    min-width: 0;
+  }
+
+  .summary-line,
+  .summary-total {
+    flex-wrap: wrap;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  .menu-page.menu-redesign {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .menu-grid.menu-grid-redesign {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .food-card.food-card-redesign {
+    min-height: 175px;
+  }
+
+  .menu-heading h1 {
+    font-size: 27px;
+  }
+
+  .menu-section-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .menu-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .cart-panel.cart-panel-redesign {
+    padding: 15px;
+  }
+
+  .cart-item.cart-item-redesign {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .cart-item-end {
+    grid-column: 2;
+    display: flex;
+    justify-items: start;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .cart-item-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .qty-controls {
+    gap: 7px;
+  }
+}
+
+/* Wide desktop: keep content centered without changing its styling */
+@media (min-width: 1501px) {
+  .menu-page.menu-redesign {
+    padding-left: max(24px, calc((100vw - 1500px) / 2));
+    padding-right: max(24px, calc((100vw - 1500px) / 2));
+  }
+}
