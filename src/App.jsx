@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import Start from "./pages/Start";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import FoodList from "./pages/FoodList";
+import FoodList from "./pages/Foodlist";
 import AdminPanel from "./pages/AdminPanel";
 import AdminRoute from "./components/AdminRoute";
 import OrderSuccess from "./pages/OrderSuccess";
