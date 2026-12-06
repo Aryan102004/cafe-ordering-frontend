@@ -173,7 +173,8 @@ function FoodList() {
         })),
       });
 
-      window.location.href = "/success";
+      setCart([]);
+      alert("Order placed successfully!");
     } catch (error) {
       setOrderError(
         error.response?.data?.message ||
