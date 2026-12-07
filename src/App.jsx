@@ -49,19 +49,19 @@ function AppContent() {
     };
   }, []);
 
-  // Load the saved theme.
+  // Keep the selected theme in React state and persist it across refreshes.
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme") || "light"
+  );
+
   useEffect(() => {
-    document.body.classList.toggle(
-      "dark",
-      localStorage.getItem("theme") === "dark"
-    );
-  }, []);
+    document.body.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const toggleDarkMode = () => {
-    document.body.classList.toggle("dark");
-    localStorage.setItem(
-      "theme",
-      document.body.classList.contains("dark") ? "dark" : "light"
+    setTheme((previousTheme) =>
+      previousTheme === "dark" ? "light" : "dark"
     );
   };
 
@@ -111,8 +111,13 @@ function AppContent() {
 
             <span className="username">{userName || "Customer"}</span>
 
-            <button className="theme-btn" onClick={toggleDarkMode}>
-              🌙
+            <button
+              className="theme-btn"
+              onClick={toggleDarkMode}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
             </button>
 
             <button className="logout-btn" onClick={logout}>
