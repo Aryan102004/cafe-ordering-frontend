@@ -2720,3 +2720,59 @@ body.dark .admin-container {
     grid-column: auto;
   }
 }
+
+/* Customer Details - Light Mode */
+body:not(.dark) .admin-customer-section {
+  background: #ffffff;
+  border: 1px solid #e5e0d6;
+}
+
+body:not(.dark) .admin-customer-section h4 {
+  color: #252525;
+}
+
+body:not(.dark) .admin-customer-field span {
+  color: #777777;
+}
+
+body:not(.dark) .admin-customer-field strong {
+  color: #252525;
+}
+
+body:not(.dark) .admin-address-field {
+  border-top-color: #e5e0d6;
+}
+
+/* Customer Details - Dark Mode */
+body.dark .admin-customer-section {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+body.dark .admin-customer-section h4 {
+  color: #ffffff;
+}
+
+body.dark .admin-customer-field span {
+  color: #999da8;
+}
+
+body.dark .admin-customer-field strong {
+  color: #ffffff;
+}
+
+/* Food Item Names - All Modes */
+.admin-item-list > div span {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.admin-item-list > div strong {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-item-list > div {
+  padding: 7px 0;
+}
