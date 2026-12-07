@@ -2661,3 +2661,62 @@ body.dark .admin-container {
     padding: 16px;
   }
 }
+.admin-customer-section {
+  margin-top: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.admin-customer-section h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+.admin-customer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.admin-customer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-customer-field span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #999da8;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.admin-customer-field strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-address-field {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 600px) {
+  .admin-customer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-address-field {
+    grid-column: auto;
+  }
+}
