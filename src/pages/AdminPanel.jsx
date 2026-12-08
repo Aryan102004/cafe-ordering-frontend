@@ -22,7 +22,15 @@ function AdminPanel() {
     }
   };
 
-  useEffect(() => { fetchOrders(); }, []);
+  useEffect(() => {
+  fetchOrders();
+
+  const interval = setInterval(() => {
+    fetchOrders();
+  }, 15000);
+
+  return () => clearInterval(interval);
+}, []);
 
   const updateStatus = async (id, status) => {
     const previousOrders = orders;
@@ -51,6 +59,7 @@ function AdminPanel() {
       case "Preparing": return "preparing";
       case "Completed": return "completed";
       default: return "pending";
+      case "Cancelled": return "cancelled";
     }
   };
 
@@ -91,10 +100,10 @@ function AdminPanel() {
         </div>
 
         {loading ? <div className="admin-message">Loading orders...</div> :
-         error ? <div className="admin-message admin-error">{error}</div> :
-         orders.length === 0 ? (
+        error ? <div className="admin-message admin-error">{error}</div> :
+        orders.length === 0 ? (
           <div className="admin-message"><span>☕</span><h3>No orders yet</h3><p>New customer orders will appear here.</p></div>
-         ) : (
+        ) : (
           <div className="admin-grid">
             {orders.map((order) => {
               const customer = order.user && typeof order.user === "object" ? order.user : {};
@@ -139,12 +148,19 @@ function AdminPanel() {
                   <div className="admin-card-footer">
                     <label htmlFor={`status-${order._id}`}>Update Order Status</label>
                     <select
-                      id={`status-${order._id}`}
-                      value={order.status || "Payment Pending"}
-                      disabled={updatingId === order._id}
-                      onChange={(event) => updateStatus(order._id, event.target.value)}
+                    id={`status-${order._id}`}
+                    value={order.status || "Payment Pending"}
+                    disabled={
+                    updatingId === order._id ||
+                    order.status === "Cancelled"
+                    }
+                    onChange={(event) => updateStatus(order._id, event.target.value)}
                     >
-                      <option>Payment Pending</option><option>Paid</option><option>Preparing</option><option>Completed</option>
+                    <option>Payment Pending</option>
+                    <option>Paid</option>
+                    <option>Preparing</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
                     </select>
                     {updatingId === order._id && <small>Updating status...</small>}
                   </div>

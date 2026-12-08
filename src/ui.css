@@ -2776,3 +2776,8 @@ body.dark .admin-customer-field strong {
 .admin-item-list > div {
   padding: 7px 0;
 }
+
+.admin-status.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
