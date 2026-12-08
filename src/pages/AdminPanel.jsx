@@ -49,9 +49,58 @@ function AdminPanel() {
     }
   };
 
+  const confirmPayment = async (id) => {
+    const confirmed = window.confirm(
+      "Have you checked your cafe UPI account and confirmed that this payment was received?"
+    );
+
+    if (!confirmed) return;
+
+    const previousOrders = orders;
+
+    try {
+      setUpdatingId(id);
+      setError("");
+
+      const res = await api.put(`/api/order/${id}/payment`, {
+        paymentStatus: "Paid",
+      });
+
+      const updatedOrder = res.data?.order;
+
+      setOrders((current) =>
+        current.map((order) =>
+          order._id === id
+            ? {
+                ...order,
+                paymentStatus: updatedOrder?.paymentStatus || "Paid",
+              }
+            : order
+        )
+      );
+
+      window.alert("Payment verified successfully.");
+    } catch (err) {
+      console.error("Payment verification failed:", err);
+      setOrders(previousOrders);
+      window.alert(
+        err.response?.data?.message ||
+        "Unable to verify payment. The backend payment-verification endpoint still needs to be added."
+      );
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
   const totalRevenue = orders.reduce((sum, order) => sum + (Number(order.totalAmount) || 0), 0);
   const pendingOrders = orders.filter((order) => order.status === "Payment Pending").length;
   const completedOrders = orders.filter((order) => order.status === "Completed").length;
+  const pendingUpiPayments = orders.filter(
+    (order) =>
+      order.paymentMethod === "UPI" &&
+      order.paymentStatus === "Pending Verification" &&
+      order.status !== "Cancelled"
+  ).length;
 
   const getStatusClass = (status) => {
     switch (status) {
@@ -91,6 +140,7 @@ function AdminPanel() {
         <div className="admin-stat-card"><span className="admin-stat-icon">₹</span><div><p>Total Order Value</p><h2>₹{totalRevenue.toLocaleString("en-IN")}</h2></div></div>
         <div className="admin-stat-card"><span className="admin-stat-icon">⏳</span><div><p>Pending Orders</p><h2>{pendingOrders}</h2></div></div>
         <div className="admin-stat-card"><span className="admin-stat-icon">✓</span><div><p>Completed Orders</p><h2>{completedOrders}</h2></div></div>
+        <div className="admin-stat-card"><span className="admin-stat-icon">💳</span><div><p>UPI Verification Pending</p><h2>{pendingUpiPayments}</h2></div></div>
       </section>
 
       <section className="admin-orders-section">
@@ -133,6 +183,49 @@ function AdminPanel() {
                     <p><span>Total Amount</span><strong className="admin-total">₹{Number(order.totalAmount || 0).toLocaleString("en-IN")}</strong></p>
                     <p><span>Items</span><strong>{itemCount} items</strong></p>
                   </div>
+
+                  <section
+                    className="admin-payment-section"
+                    style={{
+                      marginTop: "14px",
+                      padding: "14px",
+                      border: "1px solid var(--border-color, #e5e7eb)",
+                      borderRadius: "10px",
+                    }}
+                  >
+                    <h4 style={{ margin: "0 0 10px" }}>Payment Details</h4>
+                    <p style={{ margin: "6px 0" }}>
+                      <span>Payment Method: </span>
+                      <strong>{order.paymentMethod || "Not recorded"}</strong>
+                    </p>
+                    <p style={{ margin: "6px 0" }}>
+                      <span>Payment Status: </span>
+                      <strong>{order.paymentStatus || "Payment Due"}</strong>
+                    </p>
+
+                    {order.paymentMethod === "UPI" &&
+                      order.paymentStatus === "Pending Verification" &&
+                      order.status !== "Cancelled" && (
+                        <button
+                          type="button"
+                          className="admin-refresh"
+                          style={{ marginTop: "10px" }}
+                          disabled={updatingId === order._id}
+                          onClick={() => confirmPayment(order._id)}
+                        >
+                          {updatingId === order._id
+                            ? "Verifying..."
+                            : "Confirm Payment"}
+                        </button>
+                      )}
+
+                    {order.paymentMethod === "UPI" &&
+                      order.paymentStatus === "Paid" && (
+                        <p style={{ margin: "10px 0 0", color: "green", fontWeight: 600 }}>
+                          ✓ UPI payment verified
+                        </p>
+                      )}
+                  </section>
 
                   {order.items?.length > 0 && (
                     <div className="admin-item-list">

@@ -2781,3 +2781,38 @@ body.dark .admin-customer-field strong {
   background: #fee2e2;
   color: #b91c1c;
 }
+
+/* Cart panel scrolling fix */
+.cart-panel-redesign {
+  max-height: calc(100vh - 110px);
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  min-height: 0;
+  align-self: start;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #e98243 transparent;
+}
+
+/* Chrome, Edge and Safari scrollbar */
+.cart-panel-redesign::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cart-panel-redesign::-webkit-scrollbar-thumb {
+  background: #e98243;
+  border-radius: 10px;
+}
+
+.cart-panel-redesign::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .cart-panel-redesign {
+    max-height: 75vh;
+    overflow-y: auto !important;
+    position: relative;
+  }
+}
