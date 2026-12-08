@@ -125,7 +125,7 @@ function OrderHistory() {
             </p>
           ))}
 
-          {order.status === "Payment Pending" && (
+          {order.status === "Payment Pending" && order.paymentStatus !== "Paid" && (
             <button
               onClick={() => cancelOrder(order._id)}
               disabled={cancellingId === order._id}
